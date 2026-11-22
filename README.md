@@ -2,7 +2,7 @@
 My sanitary facility ha an overflow from the boiler. This ends up in the basement. To reduce the water evaporation because of the spilled water I accumulate the water in a bucket and added a water pump to pump it out.
 The purpose of this project is to control the water pump and log the build-up of the water level and activation time of the pump.
 
-For the logging and display on a localy hosted website I used my (simple-sensorlogger-esp32 project)[https://github.com/grafmar/simple-sensorlogger-esp32].
+For the logging and display on a localy hosted website I used my [simple-sensorlogger-esp32 project](https://github.com/grafmar/simple-sensorlogger-esp32).
 
 The water level is checked independently of the configurable logging interval. When the measured distance reaches the upper threshold, the pump starts. It keeps running until the distance reaches the lower threshold or has run for 20 minutes, whichever comes first. The pump runtime and water level are logged when pumping stops.
 
@@ -11,7 +11,7 @@ The recorded data can be accessed through the integrated Web UI, where it is dis
 ## Overview
 The device consists of an ESP8266 connected to a ultrasonic distance sensor HC-SR04. The output controlls a n-channel FET which switches the GND of the pump.
 
-<p align="center"><img src="doc/device_overview.png" alt="Device Overview" width="60%"/></p>
+<p align="center"><img src="doc/pump-control-picture.jpg" alt="Pucture of Pump Control installation" width="40%"/></p>
 
 The webserver running on the ESP8266 serves the files directly from the filesystem (LittleFS). All the files like javascript html and images are ready to use on the filesystem and no active code has to be executed to show the webpage with the sensor data except for the sensor data themselves. Because they are stored in multiple files, a streaming agent concatenas all files and streams it as one big csv file.
 
@@ -107,6 +107,6 @@ Parts of this project were created with the assistance of AI tools
 such as ChatGPT and Microsoft Copilot.
 
 ## Licence
-The project is based on [Examples/16. Data logging/A-Temperature_logger](https://github.com/tttapa/ESP8266/tree/master) which is licenced under GPL v3 and so is this project.
+The project is based on [simple-sensorlogger-esp32](https://github.com/grafmar/simple-sensorlogger-esp32) which is licenced under GPL v3 and so is this project.
 
 The Javascript libraries chart.js, hammerjs, chartjs-adapter-date-fns and chartjs-plugin-zoom are licenced under MIT licence. These are concatenated into chart_packed.js and than compressed to chart_packed.js.gz.
